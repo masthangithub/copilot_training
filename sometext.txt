@@ -1,10 +1,17 @@
+<<<<<<< HEAD
+
+Adding text for the fourth commit
 Adding the text for third commit
 NVIDIA® G-SYNC™ Pendulum Demo
+=======
+This is first edit after the first commit
+NVIDIAÂ® G-SYNCâ„¢ Pendulum Demo
+>>>>>>> c614539cfcaf2328467f489f4b238a966dc23ad9
 
 System Requirements:
 -------------------
 
-Display powered by NVIDIA® G-SYNC™
+Display powered by NVIDIAÂ® G-SYNCâ„¢
 GPU: GeForce GTX 650 Ti Boost (or better)
 OS: Microsoft Windows 7, 8, or 8.1
 Driver: 331.82 (or newer)
@@ -13,7 +20,7 @@ Driver: 331.82 (or newer)
 Description:
 ---------------
 
-See gaming differently with breakthrough NVIDIA® G-SYNC™ display technology.
+See gaming differently with breakthrough NVIDIAÂ® G-SYNCâ„¢ display technology.
 
 By synchronizing the display refresh rates to the graphics card (GPU), G-SYNC 
 eliminates screen tearing and minimizes display stutter and input lag to 
