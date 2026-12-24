@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CraveKart location-based restaurant discovery">
+  <title>CraveKart - Food near you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CraveKart home">
+      <span class="brand-mark">C</span>
+      <span>CraveKart</span>
+    </a>
+
+    <div class="location-picker">
+      <button id="locationButton" class="location-button" type="button" aria-haspopup="dialog">
+        <span class="location-icon" aria-hidden="true">⌖</span>
+        <span>
+          <strong id="locationName">Bengaluru</strong>
+          <small id="locationDetail">Select your location</small>
+        </span>
+        <span aria-hidden="true">⌄</span>
+      </button>
+    </div>
+
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#restaurants">Restaurants</a>
+      <button type="button" class="cart-button" aria-label="Cart with 0 items">
+        <span aria-hidden="true">◫</span> Cart <span class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">GOOD FOOD, RIGHT WHERE YOU ARE</p>
+        <h1 id="heroTitle">Find your next<br><em>favorite meal.</em></h1>
+        <p class="hero-subtitle">Explore nearby kitchens, curated for your mood and appetite.</p>
+
+        <div class="search-shell">
+          <span aria-hidden="true">⌕</span>
+          <label class="sr-only" for="searchInput">Search restaurants or cuisines</label>
+          <input id="searchInput" type="search" placeholder="Search restaurants, dishes or cuisines" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </div>
+      </div>
+
+      <div class="hero-dish" aria-hidden="true">
+        <div class="dish-ring">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="">
+        </div>
+        <span class="float-pill pill-one">Fresh every day</span>
+        <span class="float-pill pill-two">★ 4.8 local favorite</span>
+      </div>
+    </section>
+
+    <section class="discovery" id="restaurants" aria-labelledby="restaurantHeading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">NEARBY KITCHENS</p>
+          <h2 id="restaurantHeading">Restaurants around you</h2>
+          <p id="resultSummary" class="result-summary" aria-live="polite"></p>
+        </div>
+        <label class="sort-control">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="relevance">Relevance</option>
+            <option value="rating">Top rated</option>
+            <option value="delivery">Fastest delivery</option>
+            <option value="cost">Lowest cost</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-row" aria-label="Restaurant filters">
+        <button class="filter-button active" type="button" data-filter="all">All</button>
+        <button class="filter-button" type="button" data-filter="rating">4.5+ rated</button>
+        <button class="filter-button" type="button" data-filter="fast">Under 30 min</button>
+        <button class="filter-button" type="button" data-filter="veg">Pure veg</button>
+        <button class="filter-button" type="button" data-filter="offers">Offers</button>
+      </div>
+
+      <div class="content-grid">
+        <aside class="sidebar" aria-label="Filter options">
+          <div class="filter-heading">
+            <strong>Filters</strong>
+            <button id="clearFilters" type="button">Clear all</button>
+          </div>
+
+          <fieldset>
+            <legend>Cuisines</legend>
+            <div id="cuisineFilters" class="cuisine-filters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Minimum rating</legend>
+            <div class="rating-options">
+              <label><input type="radio" name="rating" value="0" checked> Any rating</label>
+              <label><input type="radio" name="rating" value="4"> 4.0 and above</label>
+              <label><input type="radio" name="rating" value="4.5"> 4.5 and above</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cost for two</legend>
+            <div class="cost-options">
+              <label><input type="checkbox" value="300" data-cost> Under ₹300</label>
+              <label><input type="checkbox" value="500" data-cost> ₹300 – ₹500</label>
+              <label><input type="checkbox" value="1000" data-cost> Above ₹500</label>
+            </div>
+          </fieldset>
+        </aside>
+
+        <div>
+          <div id="restaurantGrid" class="restaurant-grid"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>No restaurants found</h3>
+            <p>Try a broader search or clear your filters.</p>
+            <button id="emptyClear" type="button">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="locationDialog" class="location-dialog">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">YOUR LOCATION</p>
+          <h2>Where should we deliver?</h2>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Close location dialog">×</button>
+      </div>
+      <button id="useLocation" class="use-location" type="button">
+        <span aria-hidden="true">⌖</span>
+        <span><strong>Use my current location</strong><small id="geoStatus">Allow location access for nearby restaurants</small></span>
+      </button>
+      <div class="dialog-divider"><span>or enter a locality</span></div>
+      <label class="location-field">
+        <span>Location</span>
+        <input id="locationInput" type="text" placeholder="e.g. Indiranagar, Bengaluru">
+      </label>
+      <button id="applyLocation" class="primary-button" value="confirm">Apply location</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
