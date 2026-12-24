@@ -1,0 +1,20 @@
+
+NVIDIA® G-SYNC™ Pendulum Demo
+
+System Requirements:
+-------------------
+
+Display powered by NVIDIA® G-SYNC™
+GPU: GeForce GTX 650 Ti Boost (or better)
+OS: Microsoft Windows 7, 8, or 8.1
+Driver: 331.82 (or newer)
+
+
+Description:
+---------------
+
+See gaming differently with breakthrough NVIDIA® G-SYNC™ display technology.
+
+By synchronizing the display refresh rates to the graphics card (GPU), G-SYNC 
+eliminates screen tearing and minimizes display stutter and input lag to 
+deliver the smoothest, fastest, most breathtaking gaming experience possible.
